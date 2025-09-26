@@ -9,14 +9,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Theme Toggle -->
     <div class="theme-toggle">
         <button id="themeToggle" class="theme-btn">
             <i class="fas fa-moon"></i>
         </button>
     </div>
 
-    <!-- Auth Modal -->
     <div id="authModal" class="modal">
         <div class="modal-content">
             <span class="close">&times;</span>
@@ -51,9 +49,7 @@
         </div>
     </div>
 
-    <!-- Main App Container -->
     <div class="app-container">
-        <!-- Sidebar -->
         <aside class="sidebar">
             <div class="logo">
                 <i class="fas fa-tasks"></i>
@@ -75,7 +71,6 @@
                     <button id="addProjectBtn" class="add-btn"><i class="fas fa-plus"></i></button>
                 </div>
                 <ul id="projectsList" class="projects-list">
-                    <!-- Projects will be populated by JS -->
                 </ul>
             </div>
             
@@ -91,9 +86,7 @@
             </div>
         </aside>
 
-        <!-- Main Content -->
         <main class="main-content">
-            <!-- Dashboard View -->
             <section id="dashboardView" class="view active">
                 <header class="view-header">
                     <h2>Dashboard</h2>
@@ -155,13 +148,11 @@
                     <div class="recent-tasks">
                         <h3>Recent Tasks</h3>
                         <div id="recentTasksList" class="tasks-list">
-                            <!-- Recent tasks will be populated by JS -->
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Tasks View -->
             <section id="tasksView" class="view">
                 <header class="view-header">
                     <h2>My Tasks</h2>
@@ -182,12 +173,10 @@
                 
                 <div class="tasks-container">
                     <div id="tasksList" class="tasks-list">
-                        <!-- Tasks will be populated by JS -->
                     </div>
                 </div>
             </section>
 
-            <!-- Kanban View -->
             <section id="kanbanView" class="view">
                 <header class="view-header">
                     <h2>Kanban Board</h2>
@@ -200,7 +189,6 @@
                             <span class="task-count">3</span>
                         </div>
                         <div class="column-content" data-status="todo">
-                            <!-- Tasks for this column -->
                         </div>
                     </div>
                     
@@ -210,7 +198,6 @@
                             <span class="task-count">2</span>
                         </div>
                         <div class="column-content" data-status="inprogress">
-                            <!-- Tasks for this column -->
                         </div>
                     </div>
                     
@@ -220,13 +207,11 @@
                             <span class="task-count">5</span>
                         </div>
                         <div class="column-content" data-status="done">
-                            <!-- Tasks for this column -->
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Calendar View -->
             <section id="calendarView" class="view">
                 <header class="view-header">
                     <h2>Calendar</h2>
@@ -248,12 +233,10 @@
                         <div>Sat</div>
                     </div>
                     <div id="calendarGrid" class="calendar-grid">
-                        <!-- Calendar will be populated by JS -->
                     </div>
                 </div>
             </section>
 
-            <!-- Teams View -->
             <section id="teamsView" class="view">
                 <header class="view-header">
                     <h2>Teams</h2>
@@ -264,14 +247,12 @@
                 
                 <div class="teams-container">
                     <div class="teams-grid">
-                        <!-- Teams will be populated by JS -->
                     </div>
                 </div>
             </section>
         </main>
     </div>
 
-    <!-- Task Modal -->
     <div id="taskModal" class="modal">
         <div class="modal-content task-modal">
             <span class="close">&times;</span>
@@ -325,7 +306,6 @@
         </div>
     </div>
 
-    <!-- Project Modal -->
     <div id="projectModal" class="modal">
         <div class="modal-content">
             <span class="close">&times;</span>
@@ -346,30 +326,6 @@
                 <div class="form-actions">
                     <button type="button" class="btn secondary" id="cancelProjectBtn">Cancel</button>
                     <button type="submit" class="btn primary">Create Project</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Team Modal -->
-    <div id="teamModal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <h2>Create New Team</h2>
-            <form id="teamForm">
-                <div class="form-group">
-                    <label for="teamName">Team Name</label>
-                    <input type="text" id="teamName" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="teamMembers">Add Members (emails)</label>
-                    <textarea id="teamMembers" placeholder="Enter email addresses separated by commas"></textarea>
-                </div>
-                
-                <div class="form-actions">
-                    <button type="button" class="btn secondary" id="cancelTeamBtn">Cancel</button>
-                    <button type="submit" class="btn primary">Create Team</button>
                 </div>
             </form>
         </div>

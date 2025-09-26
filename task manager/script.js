@@ -1,4 +1,3 @@
-// Task Manager Application
 class TaskManager {
     constructor() {
         this.tasks = JSON.parse(localStorage.getItem('tasks')) || [];
@@ -20,33 +19,28 @@ class TaskManager {
         this.renderCalendar();
         this.setupDragAndDrop();
         
-        // Set initial theme
         const savedTheme = localStorage.getItem('theme') || 'light';
         this.setTheme(savedTheme);
     }
     
     setupEventListeners() {
-        // Theme toggle
         document.getElementById('themeToggle').addEventListener('click', () => {
             this.toggleTheme();
         });
         
-        // Auth modal
         const authModal = document.getElementById('authModal');
         const closeAuthModal = authModal.querySelector('.close');
         closeAuthModal.addEventListener('click', () => {
             authModal.style.display = 'none';
         });
-        
-        // Auth tabs
+  
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const tab = e.target.getAttribute('data-tab');
                 this.switchAuthTab(tab);
             });
         });
-        
-        // Auth forms
+ 
         document.getElementById('loginForm').addEventListener('submit', (e) => {
             e.preventDefault();
             this.handleLogin();
@@ -56,8 +50,7 @@ class TaskManager {
             e.preventDefault();
             this.handleSignup();
         });
-        
-        // OAuth buttons
+
         document.querySelector('.oauth-btn.google').addEventListener('click', () => {
             this.handleOAuth('google');
         });
@@ -65,8 +58,7 @@ class TaskManager {
         document.querySelector('.oauth-btn.github').addEventListener('click', () => {
             this.handleOAuth('github');
         });
-        
-        // Navigation
+   
         document.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -74,13 +66,11 @@ class TaskManager {
                 this.switchView(view);
             });
         });
-        
-        // Logout
+  
         document.getElementById('logoutBtn').addEventListener('click', () => {
             this.handleLogout();
         });
-        
-        // Task modals
+    
         const taskModal = document.getElementById('taskModal');
         const closeTaskModal = taskModal.querySelector('.close');
         closeTaskModal.addEventListener('click', () => {
@@ -90,8 +80,7 @@ class TaskManager {
         document.getElementById('cancelTaskBtn').addEventListener('click', () => {
             taskModal.style.display = 'none';
         });
-        
-        // Add task buttons
+     
         document.getElementById('addTaskBtn').addEventListener('click', () => {
             this.openTaskModal();
         });
@@ -99,14 +88,12 @@ class TaskManager {
         document.getElementById('addTaskBtn2').addEventListener('click', () => {
             this.openTaskModal();
         });
-        
-        // Task form
+    
         document.getElementById('taskForm').addEventListener('submit', (e) => {
             e.preventDefault();
             this.saveTask();
         });
-        
-        // Project modal
+       
         const projectModal = document.getElementById('projectModal');
         const closeProjectModal = projectModal.querySelector('.close');
         closeProjectModal.addEventListener('click', () => {
@@ -119,18 +106,15 @@ class TaskManager {
             this.editingProjectId = null;
         });
         
-        // Add project button
         document.getElementById('addProjectBtn').addEventListener('click', () => {
             this.openProjectModal();
         });
-        
-        // Project form
+       
         document.getElementById('projectForm').addEventListener('submit', (e) => {
             e.preventDefault();
             this.saveProject();
         });
         
-        // Calendar controls
         document.getElementById('prevMonth').addEventListener('click', () => {
             this.currentDate.setMonth(this.currentDate.getMonth() - 1);
             this.renderCalendar();
@@ -141,12 +125,10 @@ class TaskManager {
             this.renderCalendar();
         });
         
-        // Task filter
         document.getElementById('taskFilter').addEventListener('change', (e) => {
             this.filterTasks(e.target.value);
         });
         
-        // Close modals when clicking outside
         window.addEventListener('click', (e) => {
             if (e.target.classList.contains('modal')) {
                 e.target.style.display = 'none';
@@ -180,11 +162,9 @@ class TaskManager {
     }
     
     handleLogin() {
-        // In a real app, this would validate against a backend
         const email = document.querySelector('#loginForm input[type="email"]').value;
         const password = document.querySelector('#loginForm input[type="password"]').value;
         
-        // Simple validation
         if (email && password) {
             this.currentUser = {
                 id: 1,
@@ -195,7 +175,6 @@ class TaskManager {
             localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
             this.checkAuthStatus();
             
-            // Show welcome notification
             this.showNotification(`Welcome back, ${this.currentUser.name}!`, 'success');
         } else {
             this.showNotification('Please enter valid credentials', 'error');
@@ -217,7 +196,6 @@ class TaskManager {
             localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
             this.checkAuthStatus();
             
-            // Show welcome notification
             this.showNotification(`Account created successfully! Welcome, ${this.currentUser.name}!`, 'success');
         } else {
             this.showNotification('Please fill all fields', 'error');
@@ -225,7 +203,6 @@ class TaskManager {
     }
     
     handleOAuth(provider) {
-        // In a real app, this would redirect to OAuth provider
         this.currentUser = {
             id: 1,
             name: 'Demo User',
@@ -247,14 +224,12 @@ class TaskManager {
     }
     
     switchView(view) {
-        // Update navigation
         document.querySelectorAll('.nav-link').forEach(link => {
             link.classList.remove('active');
         });
         
         document.querySelector(`[data-view="${view}"]`).classList.add('active');
         
-        // Update views
         document.querySelectorAll('.view').forEach(viewEl => {
             viewEl.classList.remove('active');
         });
@@ -263,7 +238,6 @@ class TaskManager {
         
         this.currentView = view;
         
-        // Refresh view-specific content
         if (view === 'dashboard') {
             this.updateDashboard();
         } else if (view === 'tasks') {
@@ -286,7 +260,6 @@ class TaskManager {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
         
-        // Update theme toggle icon
         const icon = document.querySelector('#themeToggle i');
         icon.className = theme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
     }
@@ -297,12 +270,10 @@ class TaskManager {
         const form = document.getElementById('taskForm');
         
         if (taskId) {
-            // Editing existing task
             title.textContent = 'Edit Task';
             this.editingTaskId = taskId;
             this.populateTaskForm(taskId);
         } else {
-            // Creating new task
             title.textContent = 'Add New Task';
             this.editingTaskId = null;
             form.reset();
@@ -317,12 +288,10 @@ class TaskManager {
         const form = document.getElementById('projectForm');
         
         if (projectId) {
-            // Editing existing project
             title.textContent = 'Edit Project';
             this.editingProjectId = projectId;
             this.populateProjectForm(projectId);
         } else {
-            // Creating new project
             title.textContent = 'Add New Project';
             this.editingProjectId = null;
             form.reset();
@@ -366,7 +335,6 @@ class TaskManager {
         }
         
         if (this.editingTaskId) {
-            // Update existing task
             const taskIndex = this.tasks.findIndex(t => t.id === this.editingTaskId);
             if (taskIndex !== -1) {
                 this.tasks[taskIndex] = {
@@ -381,7 +349,6 @@ class TaskManager {
                 };
             }
         } else {
-            // Create new task
             const newTask = {
                 id: Date.now().toString(),
                 title,
@@ -431,14 +398,12 @@ class TaskManager {
     
     deleteProject(projectId) {
         if (confirm('Are you sure you want to delete this project? All tasks in this project will be moved to "No Project".')) {
-            // Remove project reference from tasks
             this.tasks.forEach(task => {
                 if (task.projectId === projectId) {
                     task.projectId = null;
                 }
             });
             
-            // Delete the project
             this.projects = this.projects.filter(p => p.id !== projectId);
             this.saveProjects();
             this.saveTasks();
@@ -463,7 +428,6 @@ class TaskManager {
             this.renderKanban();
             this.updateDashboard();
             
-            // Add animation to completed task
             const taskElement = document.querySelector(`[data-task-id="${taskId}"]`);
             if (taskElement) {
                 taskElement.classList.add('task-completed');
@@ -515,7 +479,6 @@ class TaskManager {
         }
         
         if (this.editingProjectId) {
-            // Update existing project
             const projectIndex = this.projects.findIndex(p => p.id === this.editingProjectId);
             if (projectIndex !== -1) {
                 this.projects[projectIndex] = {
@@ -526,7 +489,6 @@ class TaskManager {
                 };
             }
         } else {
-            // Create new project
             const newProject = {
                 id: Date.now().toString(),
                 name,
@@ -557,14 +519,12 @@ class TaskManager {
         const projectsList = document.getElementById('projectsList');
         const projectSelect = document.getElementById('taskProject');
         
-        // Clear existing options except the first one
         projectsList.innerHTML = '';
         while (projectSelect.children.length > 1) {
             projectSelect.removeChild(projectSelect.lastChild);
         }
         
         this.projects.forEach(project => {
-            // Add to sidebar
             const projectItem = document.createElement('li');
             projectItem.className = 'project-item';
             projectItem.innerHTML = `
@@ -581,7 +541,6 @@ class TaskManager {
             `;
             projectsList.appendChild(projectItem);
             
-            // Add to task form dropdown
             const option = document.createElement('option');
             option.value = project.id;
             option.textContent = project.name;
@@ -605,7 +564,6 @@ class TaskManager {
         const userTasks = this.tasks.filter(task => task.userId === this.currentUser.id);
         const sortedTasks = userTasks.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
         
-        // Recent tasks (last 5)
         const recentTasks = sortedTasks.slice(0, 5);
         
         recentTasks.forEach(task => {
@@ -613,7 +571,6 @@ class TaskManager {
             recentTasksList.appendChild(taskElement);
         });
         
-        // All tasks
         sortedTasks.forEach(task => {
             const taskElement = this.createTaskElement(task);
             tasksList.appendChild(taskElement);
@@ -688,12 +645,10 @@ class TaskManager {
             done: document.querySelector('[data-status="done"]')
         };
         
-        // Clear columns
         Object.values(columns).forEach(column => {
             column.innerHTML = '';
         });
         
-        // Count tasks per column
         const counts = { todo: 0, inprogress: 0, done: 0 };
         
         this.tasks.forEach(task => {
@@ -734,7 +689,6 @@ class TaskManager {
             columns[task.status].appendChild(kanbanTask);
         });
         
-        // Update counts
         document.querySelectorAll('.task-count').forEach((el, index) => {
             const status = Object.keys(counts)[index];
             el.textContent = counts[status];
@@ -744,31 +698,24 @@ class TaskManager {
     renderCalendar() {
         const calendarGrid = document.getElementById('calendarGrid');
         const currentMonthEl = document.getElementById('currentMonth');
-        
-        // Set current month text
+      
         const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
             'July', 'August', 'September', 'October', 'November', 'December'];
         
         currentMonthEl.textContent = `${monthNames[this.currentDate.getMonth()]} ${this.currentDate.getFullYear()}`;
         
-        // Clear calendar
         calendarGrid.innerHTML = '';
-        
-        // Get first day of month and last day of month
+      
         const firstDay = new Date(this.currentDate.getFullYear(), this.currentDate.getMonth(), 1);
         const lastDay = new Date(this.currentDate.getFullYear(), this.currentDate.getMonth() + 1, 0);
         
-        // Get day of week for first day (0 = Sunday, 6 = Saturday)
         let firstDayOfWeek = firstDay.getDay();
         
-        // Get number of days in previous month
         const prevMonthLastDay = new Date(this.currentDate.getFullYear(), this.currentDate.getMonth(), 0).getDate();
         
-        // Create calendar days
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         
-        // Previous month days
         for (let i = firstDayOfWeek - 1; i >= 0; i--) {
             const day = document.createElement('div');
             day.className = 'calendar-day other-month';
@@ -776,7 +723,6 @@ class TaskManager {
             calendarGrid.appendChild(day);
         }
         
-        // Current month days
         for (let i = 1; i <= lastDay.getDate(); i++) {
             const dayDate = new Date(this.currentDate.getFullYear(), this.currentDate.getMonth(), i);
             dayDate.setHours(0, 0, 0, 0);
@@ -789,8 +735,7 @@ class TaskManager {
             }
             
             day.innerHTML = `<div class="day-number">${i}</div>`;
-            
-            // Add tasks for this day
+           
             const dayTasks = this.tasks.filter(task => {
                 if (task.userId !== this.currentUser.id) return false;
                 
@@ -817,8 +762,7 @@ class TaskManager {
             calendarGrid.appendChild(day);
         }
         
-        // Next month days
-        const totalCells = 42; // 6 rows x 7 days
+        const totalCells = 42; 
         const daysSoFar = firstDayOfWeek + lastDay.getDate();
         const nextMonthDays = totalCells - daysSoFar;
         
@@ -836,7 +780,6 @@ class TaskManager {
         const completedTasks = userTasks.filter(task => task.completed).length;
         const pendingTasks = userTasks.filter(task => !task.completed).length;
         
-        // Calculate overdue tasks
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         
@@ -851,13 +794,10 @@ class TaskManager {
             return dueDate < today;
         }).length;
         
-        // Update stats
         document.querySelector('.stat-card:nth-child(1) .stat-value').textContent = completedTasks;
         document.querySelector('.stat-card:nth-child(2) .stat-value').textContent = pendingTasks;
         document.querySelector('.stat-card:nth-child(3) .stat-value').textContent = overdueTasks;
         
-        // Calculate streak (simplified)
-        // In a real app, this would track actual completion history
         const completedToday = userTasks.filter(task => {
             if (!task.completed) return false;
             const completedDate = new Date(task.updatedAt);
@@ -865,10 +805,9 @@ class TaskManager {
             return completedDate.getTime() === today.getTime();
         }).length;
         
-        const streak = completedToday > 0 ? 5 : 0; // Simplified for demo
+        const streak = completedToday > 0 ? 5 : 0; 
         document.querySelector('.stat-card:nth-child(4) .stat-value').textContent = `${streak} days`;
         
-        // Update charts
         this.renderProductivityChart();
         this.renderPriorityChart();
     }
@@ -877,17 +816,14 @@ class TaskManager {
         const chartContainer = document.querySelector('.chart-placeholder');
         chartContainer.innerHTML = '';
         
-        // Create canvas for chart
         const canvas = document.createElement('canvas');
         canvas.id = 'productivityChart';
         canvas.width = 600;
         canvas.height = 300;
         chartContainer.appendChild(canvas);
         
-        // Get completion data for the last 7 days
         const completionData = this.getWeeklyCompletionData();
-        
-        // Draw chart using Canvas API
+     
         const ctx = canvas.getContext('2d');
         const width = canvas.width;
         const height = canvas.height;
@@ -895,10 +831,8 @@ class TaskManager {
         const chartWidth = width - 2 * padding;
         const chartHeight = height - 2 * padding;
         
-        // Clear canvas
         ctx.clearRect(0, 0, width, height);
         
-        // Draw axes
         ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-muted');
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -907,12 +841,10 @@ class TaskManager {
         ctx.lineTo(width - padding, height - padding);
         ctx.stroke();
         
-        // Draw grid lines and labels
         const maxValue = Math.max(...completionData.map(d => d.completed), 5);
         const yStep = chartHeight / maxValue;
         const xStep = chartWidth / (completionData.length - 1);
         
-        // Y-axis labels
         ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-secondary');
         ctx.font = '12px Arial';
         ctx.textAlign = 'right';
@@ -922,7 +854,6 @@ class TaskManager {
             const y = height - padding - i * yStep;
             ctx.fillText(i, padding - 5, y);
             
-            // Grid line
             ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--border-color');
             ctx.setLineDash([5, 3]);
             ctx.beginPath();
@@ -932,7 +863,6 @@ class TaskManager {
             ctx.setLineDash([]);
         }
         
-        // X-axis labels (days)
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         completionData.forEach((day, i) => {
@@ -940,7 +870,6 @@ class TaskManager {
             ctx.fillText(day.label, x, height - padding + 10);
         });
         
-        // Draw line
         ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--primary-color');
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -958,7 +887,6 @@ class TaskManager {
         
         ctx.stroke();
         
-        // Draw points
         ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--primary-color');
         completionData.forEach((day, i) => {
             const x = padding + i * xStep;
@@ -968,8 +896,7 @@ class TaskManager {
             ctx.arc(x, y, 5, 0, 2 * Math.PI);
             ctx.fill();
         });
-        
-        // Add chart title
+       
         ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-primary');
         ctx.font = 'bold 16px Arial';
         ctx.textAlign = 'center';
@@ -977,7 +904,6 @@ class TaskManager {
     }
     
     renderPriorityChart() {
-        // Create a second chart for priority distribution
         const priorityChartContainer = document.createElement('div');
         priorityChartContainer.className = 'priority-chart';
         priorityChartContainer.innerHTML = '<h3>Tasks by Priority</h3><canvas id="priorityChart" width="300" height="200"></canvas>';
@@ -1011,7 +937,6 @@ class TaskManager {
         
         let startAngle = 0;
         
-        // Draw pie chart
         Object.entries(priorityCounts).forEach(([priority, count]) => {
             if (count === 0) return;
             
@@ -1025,7 +950,6 @@ class TaskManager {
             ctx.fillStyle = colors[priority];
             ctx.fill();
             
-            // Draw label
             const labelAngle = startAngle + sliceAngle / 2;
             const labelX = centerX + (radius / 2) * Math.cos(labelAngle);
             const labelY = centerY + (radius / 2) * Math.sin(labelAngle);
@@ -1039,7 +963,6 @@ class TaskManager {
             startAngle += sliceAngle;
         });
         
-        // Add legend
         const legend = document.createElement('div');
         legend.className = 'chart-legend';
         legend.innerHTML = `
@@ -1054,7 +977,6 @@ class TaskManager {
         const userTasks = this.tasks.filter(task => task.userId === this.currentUser.id);
         const completedTasks = userTasks.filter(task => task.completed);
         
-        // Get dates for the last 7 days
         const dates = [];
         for (let i = 6; i >= 0; i--) {
             const date = new Date();
@@ -1063,7 +985,6 @@ class TaskManager {
             dates.push(date);
         }
         
-        // Count completions for each day
         return dates.map(date => {
             const completions = completedTasks.filter(task => {
                 const completedDate = new Date(task.updatedAt);
@@ -1071,7 +992,6 @@ class TaskManager {
                 return completedDate.getTime() === date.getTime();
             }).length;
             
-            // Format label (e.g., "Mon", "Tue")
             const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
             const label = dayNames[date.getDay()];
             
@@ -1100,7 +1020,6 @@ class TaskManager {
             });
         });
         
-        // Add dragstart event to tasks (delegated)
         document.addEventListener('dragstart', (e) => {
             if (e.target.classList.contains('kanban-task')) {
                 e.dataTransfer.setData('text/plain', e.target.getAttribute('data-task-id'));
@@ -1125,7 +1044,6 @@ class TaskManager {
     }
     
     showNotification(message, type = 'info') {
-        // Create notification element
         const notification = document.createElement('div');
         notification.className = `notification ${type}`;
         notification.innerHTML = `
@@ -1135,7 +1053,6 @@ class TaskManager {
             </div>
         `;
         
-        // Add styles if not already added
         if (!document.querySelector('#notification-styles')) {
             const styles = document.createElement('style');
             styles.id = 'notification-styles';
@@ -1193,12 +1110,11 @@ class TaskManager {
         
         document.body.appendChild(notification);
         
-        // Show notification
         setTimeout(() => {
             notification.classList.add('show');
         }, 100);
         
-        // Close button
+
         notification.querySelector('.notification-close').addEventListener('click', () => {
             notification.classList.remove('show');
             setTimeout(() => {
@@ -1206,7 +1122,6 @@ class TaskManager {
             }, 300);
         });
         
-        // Auto-remove after 5 seconds
         setTimeout(() => {
             if (notification.parentNode) {
                 notification.classList.remove('show');
@@ -1226,10 +1141,8 @@ class TaskManager {
     }
 }
 
-// Initialize the application
 const app = new TaskManager();
 
-// Add some sample data for demo purposes
 if (!localStorage.getItem('tasks')) {
     const sampleTasks = [
         {
@@ -1340,7 +1253,6 @@ if (!localStorage.getItem('projects')) {
     localStorage.setItem('projects', JSON.stringify(sampleProjects));
 }
 
-// Register service worker for PWA functionality
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('/service-worker.js')
