@@ -25,3 +25,4 @@ A simple and intuitive Task Manager web application built using **HTML**, **CSS*
 ## 🎯 Purpose
 
 This project was developed as part of a learning initiative aligned with practical experience goals. It reflects hands-on application of frontend engineering principles and user-centric design.
+Contribution by Maahi
